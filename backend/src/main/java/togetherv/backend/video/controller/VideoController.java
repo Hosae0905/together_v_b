@@ -1,9 +1,8 @@
 package togetherv.backend.video.controller;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @Slf4j
@@ -22,7 +21,9 @@ public class VideoController {
      * - 영상 파일을 인코딩하여 DB에 저장하기
      */
     @PostMapping("/upload")
-    public void postUploadVideo() {
-        // log.info("API 조회 성공");
+    public void postUploadVideo(@RequestPart MultipartFile uploadFile) {
+        log.info("API 조회 성공");
+        String originalFilename = uploadFile.getOriginalFilename();
+        log.info("파일 이름 = {}", originalFilename);
     }
 }
